@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mcp-sistema
+    env: python
+    buildCommand: pip install -r requirements_prod.txt
+    startCommand: gunicorn app_flask:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_NAME
+        value: users.db
+      - key: LOG_LEVEL
+        value: INFO
